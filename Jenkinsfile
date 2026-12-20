@@ -5,7 +5,7 @@ pipeline {
         maven 'Maven'
         jdk 'JDK21'
     }
-//stages
+
     stages {
 
         stage('Checkout') {
