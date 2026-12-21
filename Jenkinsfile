@@ -1,63 +1,36 @@
-pipeline {
+pipeline{
     agent any
-
-    tools {
+    tools{
         maven 'Maven'
-        jdk 'JDK21'
+        jdk 'JDK25'
     }
-
-    stages {
-
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/bhatpoorvi1-cmd/maven-project.git',
-                    credentialsId: 'github-token'
+    stages{
+        stage('Checkout'){
+            steps{
+                git branch:'main',
+                url:'https://github.com/bhatpoorvi1-cmd/maven-project.git',
+                credentialId:'github-token'
             }
         }
-
-        stage('Build') {
-            steps {
+        stage('Build'){
+            steps{
                 bat 'mvn clean compile'
             }
         }
-
-        stage('Test') {
-            steps {
+        stage('Test'){
+            steps{
                 bat 'mvn test'
             }
         }
-
-        stage('Package') {
-            steps {
+        stage('Package'){
+            steps{
                 bat 'mvn package'
             }
         }
-
-        stage('Run Application') {
-            steps {
+        stage('Run Application'){
+            steps{
                 bat 'mvn exec:java -Dexec.mainClass="com.example.app.App"'
             }
-        }
-    }
-
-    //post
-    post {
-
-        success {
-            emailext (
-                subject: "SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}",
-                body: "Build succeeded!\nCheck: ${BUILD_URL}",
-                to: "poorvikagujjar01@gmail.com"
-            )
-        }
-
-        failure {
-            emailext (
-                subject: "FAILED: ${JOB_NAME} #${BUILD_NUMBER}",
-                body: "Build failed!\nCheck: ${BUILD_URL}",
-                to: "poorvikagujjar01@gmail.com"
-            )
         }
     }
 }
