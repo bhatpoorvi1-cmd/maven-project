@@ -9,7 +9,7 @@ pipeline{
             steps{
                 git branch:'main',
                 url:'https://github.com/bhatpoorvi1-cmd/maven-project.git',
-                credentialId:'github-token'
+                credentialsId:'github-token'
             }
         }
         stage('Build'){
